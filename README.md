@@ -9,7 +9,7 @@ Evidence-led video understanding for YouTube, Facebook, Instagram, and TikTok, w
 ## Project components
 
 1. **ChatGPT skill package** — evidence-first instructions for analyzing video media actually accessible to the AI environment.
-2. **Backend (beta)** — Dockerized FastAPI service that can retrieve eligible public URLs, decode media with FFmpeg, transcribe speech with faster-whisper, and sample frames every 15 seconds.
+2. **Backend (beta)** — Dockerized FastAPI service and persistent Hatchable queue worker that can retrieve eligible public URLs, decode media with FFmpeg, transcribe speech with faster-whisper, and sample frames every 15 seconds.
 3. **MCP bridge (beta)** — exposes `analyze_video_url` for AI clients that support remote MCP after the backend is deployed and connected.
 
 ## Supported platform URL families
@@ -37,7 +37,7 @@ docker compose up --build
 - URL processing: `POST /v1/analyze/url`
 - File upload: `POST /v1/analyze/upload`
 
-Full instructions and limitations: [backend/README.md](backend/README.md).
+Full instructions and limitations: [backend/README.md](backend/README.md). The Hatchable queue worker runs as a separate persistent Docker service and requires the worker webhook secret.
 
 The backend currently returns timestamped speech transcription and sparse visual-sampling metadata. It does **not** claim continuous visual inspection or a complete semantic video report. A connected multimodal AI client must inspect returned evidence and report sampling gaps.
 
