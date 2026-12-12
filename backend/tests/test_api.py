@@ -18,6 +18,10 @@ def test_url_requires_rights_confirmation():
     assert response.status_code == 400
 
 
-def test_upload_rejects_missing_rights_confirmation():
-    response = client.post("/v1/analyze/upload", data={"confirm_rights": "false"})
+def test_upload_requires_rights_confirmation_before_processing():
+    response = client.post(
+        "/v1/analyze/upload",
+        data={"confirm_rights": "false"},
+        files={"file": ("sample.mp4", b"not-a-real-video", "video/mp4")},
+    )
     assert response.status_code == 400
