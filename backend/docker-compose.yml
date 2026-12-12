@@ -1,0 +1,15 @@
+services:
+  fvi-backend:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      FVI_WHISPER_MODEL: small
+      FVI_MAX_UPLOAD_MB: 250
+      FVI_MAX_DURATION_SECONDS: 7200
+      FVI_API_KEY: ${FVI_API_KEY:-}
+    volumes:
+      - fvi-models:/models
+    restart: unless-stopped
+volumes:
+  fvi-models:
