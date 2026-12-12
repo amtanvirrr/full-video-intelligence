@@ -2,7 +2,7 @@
 
 Evidence-led video understanding and task execution for long-form and short-form videos shared from YouTube, Facebook, Instagram, and TikTok.
 
-<p align="center"><img src="assets/full-video-intelligence-logo.png" alt="Full Video Intelligence" width="180"></p>
+<p align="center"><img src="assets/full-video-intelligence-logo.svg" alt="Full Video Intelligence" width="180"></p>
 
 <p align="center"><strong>Understand videos beyond watching.</strong></p>
 
