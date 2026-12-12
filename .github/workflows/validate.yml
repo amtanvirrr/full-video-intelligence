@@ -17,17 +17,23 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
-      - name: Validate manifests
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: backend/requirements.txt
+      - name: Validate plugin manifests
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          for path in (Path("plugin.json"), Path(".codex-plugin/plugin.json")):
+          manifests = [Path("plugin.json"), Path(".codex-plugin/plugin.json")]
+          versions = []
+          for path in manifests:
               data = json.loads(path.read_text(encoding="utf-8"))
               assert data["name"] == "full-video-intelligence"
-              assert data["version"] == "0.1.1"
-              print(f"Validated {path}")
+              assert data["version"] == "0.2.0"
+              versions.append(data["version"])
+              print(f"Validated {path}: {data['version']}")
+          assert len(set(versions)) == 1, "Manifest versions must match"
           PY
       - name: Check required files
         run: |
@@ -35,4 +41,14 @@ jobs:
           test -s LICENSE
           test -s skills/full-video-analysis/SKILL.md
           test -s assets/full-video-intelligence-logo.svg
+          test -s backend/app/main.py
+          test -s backend/app/media.py
           echo "Required files are present."
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install backend dependencies
+        working-directory: backend
+        run: pip install -r requirements.txt
+      - name: Run backend tests
+        working-directory: backend
+        run: pytest -q
