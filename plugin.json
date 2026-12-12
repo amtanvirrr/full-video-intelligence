@@ -1,0 +1,16 @@
+{
+  "$schema":"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author":{"email":"amtanvirrr@gmail.com","name":"AM Tanvir"},
+  "description":"Evidence-led analysis and task execution for long-form and short-form videos shared from YouTube, Facebook, Instagram, and TikTok.",
+  "extensions":{"com.openai":{"interface":{
+    "capabilities":[],"category":"Research",
+    "composerIcon":"./assets/full-video-intelligence-logo.svg",
+    "defaultPrompt":"Analyze this video from beginning to end, then carry out my instructions. Show your evidence, timestamps, and any coverage limitations.",
+    "developerName":"AM Tanvir","displayName":"Full Video Intelligence",
+    "logo":"./assets/full-video-intelligence-logo.svg",
+    "longDescription":"Share a supported video link and a task. The workflow aims to inspect the complete available video using source retrieval, transcript/audio analysis, and time-distributed visual sampling, then execute the requested task with evidence, timestamps, and explicit coverage limits. Supports YouTube, Facebook, Instagram, and TikTok links, subject to access and retrieval availability.",
+    "shortDescription":"Social video analysis"
+  }}},
+  "keywords":["video analysis","YouTube","Facebook","Instagram","TikTok","transcription","multimodal","video research"],
+  "name":"full-video-intelligence","version":"0.1.1"
+}
