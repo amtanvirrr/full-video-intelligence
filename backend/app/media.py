@@ -47,11 +47,13 @@ def validate_public_host(url: str) -> None:
         raise MediaError("Local or private network URLs are not allowed.")
     try:
         ip = ipaddress.ip_address(host)
-        if not ip.is_global:
-            raise MediaError("Private or non-public IP addresses are not allowed.")
     except ValueError:
-        # Platform hostnames are checked against the allow-list separately.
-        pass
+        ip = None
+    # Keep this check outside the ValueError handler: MediaError is also a
+    # ValueError subclass, so raising it inside that handler would swallow it.
+    if ip is not None and not ip.is_global:
+        raise MediaError("Private or non-public IP addresses are not allowed.")
+    # Platform hostnames are checked against the allow-list separately.
 
 
 def download_video(url: str, workdir: Path) -> Path:
