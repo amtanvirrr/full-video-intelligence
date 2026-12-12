@@ -1,0 +1,38 @@
+name: Validate repository
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate manifests
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in (Path("plugin.json"), Path(".codex-plugin/plugin.json")):
+              data = json.loads(path.read_text(encoding="utf-8"))
+              assert data["name"] == "full-video-intelligence"
+              assert data["version"] == "0.1.1"
+              print(f"Validated {path}")
+          PY
+      - name: Check required files
+        run: |
+          test -s README.md
+          test -s LICENSE
+          test -s skills/full-video-analysis/SKILL.md
+          test -s assets/full-video-intelligence-logo.svg
+          echo "Required files are present."
