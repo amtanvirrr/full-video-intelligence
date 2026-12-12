@@ -51,4 +51,4 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run backend tests
         working-directory: backend
-        run: pytest -q
+        run: PYTHONPATH=. python -m pytest -q
