@@ -21,15 +21,20 @@ Do not use this service to violate platform terms, copyright, privacy, or other 
 
 **Not claimed:** continuous frame-by-frame vision, guaranteed retrieval for every platform URL, full end-to-end semantic video interpretation, or public platform API partnership.
 
-## Run locally
+## Run locally with the Hatchable queue worker
 
-Requirements: Docker with Compose.
+Requirements: Docker with Compose. Configure `FVI_WORKER_WEBHOOK_SECRET` in `backend/.env` with the same value stored in Hatchable Secrets. Set `HATCHABLE_API_BASE_URL` to the Hatchable project's `/api` base URL.
 
 ```bash
 cd backend
 cp .env.example .env
+# Edit .env and set FVI_WORKER_WEBHOOK_SECRET
 docker compose up --build
 ```
+
+Compose starts both the standalone FastAPI service and a persistent `fvi-worker` process. The worker polls `POST /worker/claim`, downloads only eligible public media, runs FFmpeg and faster-whisper, then posts the result to `POST /worker/callback`. Keep the worker container running. The first transcription downloads the selected Whisper model and can take longer.
+
+To run only the queue worker after building the image: `docker compose up --build fvi-worker`.
 
 Health check: http://localhost:8080/healthz  
 OpenAPI docs: http://localhost:8080/docs
