@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use Full Video Intelligence, please cite it using this metadata."
+title: "Full Video Intelligence"
+type: software
+authors:
+  - family-names: Tanvir
+    given-names: AM
+    affiliation: IGNIiX
+repository-code: "https://github.com/amtanvirrr/full-video-intelligence"
+url: "https://Full-Video-Intelligence.igniix.com"
+license: MIT
+version: 0.1.1
+date-released: 2026-12-12
